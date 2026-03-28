@@ -1,1 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>특별한 날에 초대합니다</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500&family=Song Myung&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 스타일 초기화 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #f9f7f2;
+            font-family: 'Noto Serif KR', serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
+        /* 초대장 카드 스타일 */
+        .invitation-card {
+            background-color: #fff;
+            max-width: 500px;
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e0d8c3;
+            position: relative;
+        }
+
+        /* 장식선 */
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid #e0d8c3;
+            pointer-events: none;
+        }
+
+        .header-title {
+            font-family: 'Song Myung', serif;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: #a68b5b;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .message {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            color: #666;
+            word-break: keep-all;
+        }
+
+        .info-section {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 30px 0;
+            margin-bottom: 40px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-item:last-child { margin-bottom: 0; }
+
+        .label {
+            display: block;
+            font-size: 0.8rem;
+            color: #a68b5b;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .rsvp-btn {
+            display: inline-block;
+            background-color: #a68b5b;
+            color: #fff;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            border-radius: 2px;
+        }
+
+        .rsvp-btn:hover {
+            background-color: #8e7345;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .invitation-card {
+            animation: fadeIn 1.2s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <div class="header-title">INVITATION</div>
+        
+        <h1>소중한 분들을<br>초대합니다</h1>
+
+        <p class="message">
+            함께 웃고 이야기 나누던 시간이 모여<br>
+            저희에게 잊지 못할 소중한 순간이 되었습니다.<br>
+            그 고마운 마음을 담아 작은 자리를 마련하였으니<br>
+            부디 참석하시어 자리를 빛내주시면 감사하겠습니다.
+        </p>
+
+        <div class="info-section">
+            <div class="info-item">
+                <span class="label">일시</span>
+                <span class="value">2026년 5월 16일 토요일 오후 2시</span>
+            </div>
+            <div class="info-item">
+                <span class="label">장소</span>
+                <span class="value">스테이 그랜드 하얏트, 크리스탈 볼룸</span>
+            </div>
+        </div>
+
+        <a href="https://maps.google.com" target="_blank" class="rsvp-btn">오시는 길 확인하기</a>
+
+        <div class="footer">
+            문의: 010-1234-5678
+        </div>
+    </div>
+
+</body>
+</html>
