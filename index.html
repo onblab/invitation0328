@@ -3,153 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>특별한 날에 초대합니다</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500&family=Song Myung&display=swap" rel="stylesheet">
+    <title>국제 컨퍼런스 초청장 | 2026 Global Summit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        /* 기본 스타일 초기화 */
+        :root {
+            --primary-color: #1a2a44; /* 네이비 */
+            --accent-color: #c5a059;  /* 골드 */
+            --bg-color: #f4f7f9;
+            --text-color: #333;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
-            background-color: #f9f7f2;
-            font-family: 'Noto Serif KR', serif;
-            color: #333;
+            background-color: var(--bg-color);
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
-        /* 초대장 카드 스타일 */
-        .invitation-card {
+        .invitation-container {
             background-color: #fff;
-            max-width: 500px;
+            max-width: 800px;
             width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 헤더 섹션 */
+        .header {
             padding: 60px 40px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            border: 1px solid #e0d8c3;
-            position: relative;
+            background: linear-gradient(to bottom, #ffffff, #fcfcfc);
         }
 
-        /* 장식선 */
-        .invitation-card::before {
-            content: '';
-            position: absolute;
-            top: 15px; left: 15px; right: 15px; bottom: 15px;
-            border: 1px solid #e0d8c3;
-            pointer-events: none;
-        }
-
-        .header-title {
-            font-family: 'Song Myung', serif;
-            font-size: 1.2rem;
-            letter-spacing: 5px;
-            color: #a68b5b;
-            margin-bottom: 30px;
+        .conf-label {
+            display: inline-block;
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent-color);
+            padding: 4px 12px;
         }
 
         h1 {
-            font-size: 2.2rem;
-            font-weight: 500;
-            margin-bottom: 40px;
-            line-height: 1.4;
-        }
-
-        .message {
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-bottom: 50px;
-            color: #666;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
             word-break: keep-all;
         }
 
-        .info-section {
+        .intro-text {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 정보 그리드 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background-color: #eee;
+            margin: 40px 0;
             border-top: 1px solid #eee;
             border-bottom: 1px solid #eee;
-            padding: 30px 0;
-            margin-bottom: 40px;
         }
 
         .info-item {
-            margin-bottom: 15px;
+            background-color: #fff;
+            padding: 30px 20px;
+            text-align: center;
         }
 
-        .info-item:last-child { margin-bottom: 0; }
-
-        .label {
+        .info-item strong {
             display: block;
-            font-size: 0.8rem;
-            color: #a68b5b;
-            margin-bottom: 5px;
-            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
         }
 
-        .value {
-            font-size: 1.1rem;
-            color: #333;
+        .info-item p {
+            font-weight: 700;
+            color: var(--primary-color);
         }
 
-        .rsvp-btn {
+        /* 상세 일정 */
+        .schedule {
+            padding: 0 60px 40px;
+        }
+
+        .schedule h2 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        .program-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .time {
+            width: 120px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .session {
+            flex: 1;
+            font-weight: 400;
+        }
+
+        /* 버튼 및 푸터 */
+        .action-area {
+            text-align: center;
+            padding: 40px;
+            background-color: #fafafa;
+        }
+
+        .btn {
             display: inline-block;
-            background-color: #a68b5b;
+            background-color: var(--primary-color);
             color: #fff;
-            padding: 15px 40px;
+            padding: 18px 45px;
             text-decoration: none;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-            border-radius: 2px;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: all 0.3s;
         }
 
-        .rsvp-btn:hover {
-            background-color: #8e7345;
+        .btn:hover {
+            background-color: #2c4263;
+            transform: translateY(-2px);
         }
 
         .footer {
-            margin-top: 30px;
+            padding: 30px;
+            text-align: center;
             font-size: 0.85rem;
             color: #999;
+            background-color: #fff;
         }
 
-        /* 애니메이션 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .invitation-card {
-            animation: fadeIn 1.2s ease-out;
+        /* 반응형 설정 */
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8rem; }
+            .schedule { padding: 0 25px 40px; }
+            .header { padding: 40px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="invitation-card">
-        <div class="header-title">INVITATION</div>
-        
-        <h1>소중한 분들을<br>초대합니다</h1>
+    <div class="invitation-container">
+        <div class="header">
+            <span class="conf-label">OFFICIAL INVITATION</span>
+            <h1>2026 국제 미래 기술 혁신 컨퍼런스</h1>
+            <p class="intro-text">
+                귀하를 서울에서 개최되는 2026 국제 미래 기술 혁신 컨퍼런스에 정중히 초대합니다. 글로벌 리더들과 함께 지속 가능한 미래를 위한 기술적 해법을 논의하는 자리가 될 것입니다.
+            </p>
+        </div>
 
-        <p class="message">
-            함께 웃고 이야기 나누던 시간이 모여<br>
-            저희에게 잊지 못할 소중한 순간이 되었습니다.<br>
-            그 고마운 마음을 담아 작은 자리를 마련하였으니<br>
-            부디 참석하시어 자리를 빛내주시면 감사하겠습니다.
-        </p>
-
-        <div class="info-section">
+        <div class="info-grid">
             <div class="info-item">
-                <span class="label">일시</span>
-                <span class="value">2026년 5월 16일 토요일 오후 2시</span>
+                <strong>Date</strong>
+                <p>2026. 05. 20 (수)</p>
             </div>
             <div class="info-item">
-                <span class="label">장소</span>
-                <span class="value">스테이 그랜드 하얏트, 크리스탈 볼룸</span>
+                <strong>Time</strong>
+                <p>09:00 - 18:00</p>
+            </div>
+            <div class="info-item">
+                <strong>Venue</strong>
+                <p>서울 코엑스(COEX)<br>그랜드볼룸</p>
             </div>
         </div>
 
-        <a href="https://maps.google.com" target="_blank" class="rsvp-btn">오시는 길 확인하기</a>
+        <div class="schedule">
+            <h2>Agenda Overview</h2>
+            <div class="program-row">
+                <div class="time">09:00 - 10:00</div>
+                <div class="session">등록 및 오프닝 리셉션</div>
+            </div>
+            <div class="program-row">
+                <div class="time">10:00 - 12:00</div>
+                <div class="session">기조 연설: 디지털 전환의 미래</div>
+            </div>
+            <div class="program-row">
+                <div class="time">12:00 - 13:30</div>
+                <div class="session">네트워킹 오찬</div>
+            </div>
+            <div class="program-row">
+                <div class="time">13:30 - 17:00</div>
+                <div class="session">세션별 주제 발표 및 패널 토론</div>
+            </div>
+            <div class="program-row">
+                <div class="time">17:00 - 18:00</div>
+                <div class="session">폐회식 및 환송 행사</div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <a href="#" class="btn">참가 등록하기 (RSVP)</a>
+        </div>
 
         <div class="footer">
-            문의: 010-1234-5678
+            본 행사는 영어-한국어 동시통역이 제공됩니다.<br>
+            문의: 2026 컨퍼런스 사무국 (support@conference2026.org)
         </div>
     </div>
 
